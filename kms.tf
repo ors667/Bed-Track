@@ -7,7 +7,7 @@
 resource "aws_kms_key" "phi_cmk" {
   description             = "BedTrack CMK — encrypts all PHI data stores"
   enable_key_rotation     = true
-  deletion_window_in_days = 30
+  deletion_window_in_days = 7
   multi_region            = false
 
   policy = jsonencode({

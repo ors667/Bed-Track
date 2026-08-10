@@ -56,6 +56,11 @@ resource "aws_lambda_event_source_mapping" "sqs_trigger" {
   batch_size                         = 10
   maximum_batching_window_in_seconds = 5
   function_response_types            = ["ReportBatchItemFailures"]
+  destination_config {
+    on_failure {
+      destination_arn = aws_sqs_queue.bed_events_dlq.arn
+}
+  }
 }
 
 resource "aws_lambda_function" "isolated_processor" {
