@@ -5,3 +5,8 @@ module "vpc" {
   source = "./modules/vpc"
   name   = "bedtrack"
 }
+
+module "extra" {
+  source = "./modules/extra"
+  name   = "bedtrack-extra"
+}
