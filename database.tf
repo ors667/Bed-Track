@@ -54,6 +54,12 @@ resource "aws_dynamodb_table" "bed_status" {
   }
 
   deletion_protection_enabled = true
+  tags = {
+    app              = "bedtrack"
+    env              = "production"
+    data-sensitivity = "phi"
+    hipaa-scope      = "true"
+  }
 }
 
 resource "aws_s3_bucket_policy" "audit_logs" {
